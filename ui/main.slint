@@ -12,8 +12,6 @@ export component MainWindow inherits Window {
     title: "AzeriTV";
     width: 420px;
     height: 820px;
-    min-width: 340px;
-    min-height: 620px;
     background: #080d18;
 
     in-out property <[ChannelRow]> channels: [];
@@ -55,7 +53,6 @@ export component MainWindow inherits Window {
         }
 
         ScrollView {
-            viewport-width: 100%;
             VerticalLayout {
                 padding: 18px;
                 spacing: 15px;
@@ -114,7 +111,7 @@ export component MainWindow inherits Window {
                     }
                     Rectangle {
                         border-radius: 15px;
-                        background: touch.has-hover ? #1a2941 : #111b2d;
+                        background: #111b2d;
                         border-width: 1px;
                         border-color: #23334d;
                         HorizontalLayout {
