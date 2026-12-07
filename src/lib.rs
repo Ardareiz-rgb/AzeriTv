@@ -66,7 +66,7 @@ fn make_window() -> MainWindow {
             note: channel.note.into(),
         })
         .collect();
-    window.set_channels(rows.into());
+    window.set_channels(rows.as_slice().into());
     window
 }
 
@@ -76,8 +76,9 @@ fn open_url(app: &slint::android::AndroidApp, url: &str) -> Result<(), String> {
     let app = app.clone();
     let url = url.to_owned();
     app.run_on_java_main_thread(Box::new(move || {
-        let vm = unsafe { jni::JavaVM::from_raw(app.vm_as_ptr() as _) };
-        let result = vm.attach_current_thread(|env| -> jni::errors::Result<()> {
+        let result = (|| -> jni::errors::Result<()> {
+            let vm = unsafe { jni::JavaVM::from_raw(app.vm_as_ptr() as _) }?;
+            let mut env = vm.attach_current_thread()?;
             let activity_raw = app.activity_as_ptr() as jni::sys::jobject;
             let activity = unsafe { JObject::from_raw(activity_raw) };
             let jurl = env.new_string(&url)?;
@@ -100,7 +101,7 @@ fn open_url(app: &slint::android::AndroidApp, url: &str) -> Result<(), String> {
                 &[JValue::Object(&intent)],
             )?;
             Ok(())
-        });
+        })();
         if let Err(error) = result {
             log_android_error(&format!("Could not open channel URL: {error}"));
         }
