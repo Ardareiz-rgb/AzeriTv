@@ -1,0 +1,184 @@
+import { Button, LineEdit, ScrollView } from "std-widgets.slint";
+
+export struct ChannelRow {
+    name: string,
+    country: string,
+    category: string,
+    url: string,
+    note: string,
+}
+
+export component MainWindow inherits Window {
+    title: "AzeriTV";
+    width: 420px;
+    height: 820px;
+    min-width: 340px;
+    min-height: 620px;
+    background: #080d18;
+
+    in-out property <[ChannelRow]> channels: [];
+    callback open-channel(string);
+
+    VerticalLayout {
+        spacing: 0px;
+
+        Rectangle {
+            height: 78px;
+            background: #0d1526;
+            HorizontalLayout {
+                padding-left: 22px;
+                padding-right: 18px;
+                alignment: center;
+                spacing: 10px;
+                Rectangle {
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 13px;
+                    background: #16b8a6;
+                    Text {
+                        text: "A";
+                        color: #06111a;
+                        font-size: 25px;
+                        font-weight: 900;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+                VerticalLayout {
+                    spacing: 0px;
+                    Text { text: "AzeriTV"; color: #f5f7ff; font-size: 22px; font-weight: 800; }
+                    Text { text: "LIVE TELEVISION"; color: #8292ac; font-size: 9px; letter-spacing: 2px; }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                Text { text: "● ONLINE"; color: #48d6b0; font-size: 10px; font-weight: 700; }
+            }
+        }
+
+        ScrollView {
+            viewport-width: 100%;
+            VerticalLayout {
+                padding: 18px;
+                spacing: 15px;
+
+                VerticalLayout {
+                    spacing: 5px;
+                    Text { text: "Canlı TV"; color: #f4f6ff; font-size: 28px; font-weight: 800; }
+                    Text { text: "Azərbaycan və Türkiyə kanalları bir yerdə."; color: #91a0b8; font-size: 13px; }
+                }
+
+                Rectangle {
+                    height: 190px;
+                    border-radius: 20px;
+                    background: #111e35;
+                    clip: true;
+                    Rectangle {
+                        width: 230px;
+                        height: 230px;
+                        x: parent.width - 130px;
+                        y: -80px;
+                        border-radius: 115px;
+                        background: #153c50;
+                        opacity: 0.7;
+                    }
+                    Rectangle {
+                        width: 160px;
+                        height: 160px;
+                        x: parent.width - 80px;
+                        y: 85px;
+                        border-radius: 80px;
+                        background: #126e68;
+                        opacity: 0.35;
+                    }
+                    VerticalLayout {
+                        padding: 18px;
+                        spacing: 8px;
+                        Text { text: "AZƏRBAYCAN  •  TÜRKİYƏ"; color: #55dbc5; font-size: 10px; letter-spacing: 1.4px; font-weight: 700; }
+                        Text { text: "Sevdiyin kanallar\\nindi canlı yayımda."; color: #ffffff; font-size: 23px; font-weight: 800; }
+                        Text { text: "Rəsmi yayım səhifəsini açmaq üçün kanal seç."; color: #aebbd0; font-size: 11px; }
+                        Rectangle { height: 1px; background: #31415b; opacity: 0.7; }
+                        Text { text: "INTERNET STREAMS"; color: #8192aa; font-size: 9px; letter-spacing: 1.5px; }
+                    }
+                }
+
+                HorizontalLayout {
+                    spacing: 8px;
+                    Text { text: "Kanallar"; color: #f4f6ff; font-size: 19px; font-weight: 750; }
+                    Rectangle { horizontal-stretch: 1; }
+                    Text { text: "AZ + TR"; color: #55dbc5; font-size: 10px; font-weight: 700; }
+                }
+
+                for channel[index] in channels: TouchArea {
+                    height: 78px;
+                    clicked => {
+                        root.open-channel(channel.url);
+                    }
+                    Rectangle {
+                        border-radius: 15px;
+                        background: touch.has-hover ? #1a2941 : #111b2d;
+                        border-width: 1px;
+                        border-color: #23334d;
+                        HorizontalLayout {
+                            padding: 11px;
+                            spacing: 12px;
+                            Rectangle {
+                                width: 48px;
+                                height: 48px;
+                                border-radius: 13px;
+                                background: channel.country == "AZƏRBAYCAN" ? #173e43 : #26334d;
+                                Text {
+                                    text: channel.country == "AZƏRBAYCAN" ? "AZ" : "TR";
+                                    color: channel.country == "AZƏRBAYCAN" ? #5ce0ca : #a9c1ff;
+                                    font-size: 14px;
+                                    font-weight: 800;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 3px;
+                                Text { text: channel.name; color: #f3f6ff; font-size: 15px; font-weight: 700; }
+                                Text { text: channel.note; color: #8292aa; font-size: 10px; }
+                                Text { text: channel.category; color: #52cbb8; font-size: 9px; }
+                            }
+                            Rectangle { horizontal-stretch: 1; }
+                            Text { text: "›"; color: #70ddca; font-size: 27px; vertical-alignment: center; }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    border-radius: 15px;
+                    background: #101a2a;
+                    border-width: 1px;
+                    border-color: #26344a;
+                    VerticalLayout {
+                        padding: 14px;
+                        spacing: 7px;
+                        Text { text: "DVB-T2 · OFFLINE TV"; color: #f3f6ff; font-size: 13px; font-weight: 800; }
+                        Text { text: "USB DVB-T2 alıcısı qoşulduqda yerüstü kanallar üçün ayrıca modul aktivləşdiriləcək. Hazırda alıcı aşkarlanmayıb."; color: #91a0b8; font-size: 11px; wrap: word-wrap; }
+                        Text { text: "STATUS: HARDWARE NOT CONNECTED"; color: #e5b66a; font-size: 9px; letter-spacing: 0.6px; }
+                    }
+                }
+
+                Text {
+                    text: "Qeyd: Yayım əlçatanlığı kanalın rəsmi saytından, regiondan və hüquqlardan asılıdır. Bu versiya rəsmi saytları açır; daxili HLS player və DVB-T2 dekoderi növbəti mərhələdə əlavə olunacaq.";
+                    color: #687992;
+                    font-size: 9px;
+                    wrap: word-wrap;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 54px;
+            background: #0d1526;
+            HorizontalLayout {
+                alignment: center;
+                Text { text: "⌂  Ana səhifə"; color: #54d6c1; font-size: 11px; horizontal-alignment: center; }
+                Text { text: "♡  Favorilər"; color: #8392aa; font-size: 11px; horizontal-alignment: center; }
+                Text { text: "⚙  Parametrlər"; color: #8392aa; font-size: 11px; horizontal-alignment: center; }
+            }
+        }
+    }
+}
