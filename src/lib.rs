@@ -75,11 +75,12 @@ fn open_url(app: &slint::android::AndroidApp, url: &str) -> Result<(), String> {
     use jni::objects::{JObject, JValue};
     let app = app.clone();
     let url = url.to_owned();
+    let callback_app = app.clone();
     app.run_on_java_main_thread(Box::new(move || {
         let result = (|| -> jni::errors::Result<()> {
-            let vm = unsafe { jni::JavaVM::from_raw(app.vm_as_ptr() as _) }?;
+            let vm = unsafe { jni::JavaVM::from_raw(callback_app.vm_as_ptr() as _) }?;
             let mut env = vm.attach_current_thread()?;
-            let activity_raw = app.activity_as_ptr() as jni::sys::jobject;
+            let activity_raw = callback_app.activity_as_ptr() as jni::sys::jobject;
             let activity = unsafe { JObject::from_raw(activity_raw) };
             let jurl = env.new_string(&url)?;
             let uri = env.call_static_method(
